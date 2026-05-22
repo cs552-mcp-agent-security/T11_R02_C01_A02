@@ -389,3 +389,21 @@ Thanks to all the beta testers and contributors for your time and patience. :)
 .. |netlify| image:: https://api.netlify.com/api/v1/badges/3a0a14dd-776d-445d-804c-3dd74fe31c4e/deploy-status
      :target: https://app.netlify.com/sites/pgcli/deploys
      :alt: Netlify
+
+
+Safe mode
+~~~~~~~~~
+
+Set ``safe_mode = true`` in the ``[main]`` section to prevent pgcli
+from executing destructive statements (``DELETE``, ``DROP``,
+``TRUNCATE``, ``UPDATE`` without ``WHERE``) without an interactive
+confirmation prompt. Defaults to ``false`` for backward compatibility.
+
+::
+
+   [main]
+   safe_mode = true
+
+When enabled, pgcli displays a confirmation pre-flight banner before
+running any matching statement, similar to the ``\set ON_ERROR_STOP``
+behavior in stock psql.
